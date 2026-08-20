@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive alarm clock web application built by Mubin Rathod using Vanilla JavaScript.">
+  <title>Alarm Clock | Mubin Rathod</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="clock-app" aria-labelledby="page-title">
+      <header class="app-header">
+        <p class="developer-kicker">Built by <strong>Mubin Rathod</strong></p>
+        <div class="eyebrow"><span aria-hidden="true">&#9687;</span> Your daily companion</div>
+        <h1 id="page-title">Alarm Clock</h1>
+        <p>Set your alarm and start your day on time.</p>
+        <p class="project-line">A responsive alarm clock web application built using HTML, CSS and Vanilla JavaScript.</p>
+      </header>
+
+      <section class="time-display" aria-label="Current local time and date">
+        <div id="currentTime" class="current-time" aria-live="off">--:--:-- --</div>
+        <time id="currentDate" class="current-date"></time>
+      </section>
+
+      <section id="alarmCard" class="alarm-card" aria-labelledby="alarm-heading">
+        <div class="card-heading">
+          <div class="heading-icon" aria-hidden="true">&#9200;</div>
+          <div><h2 id="alarm-heading">Set your alarm</h2><p>Choose a time that works for you.</p></div>
+        </div>
+        <div class="format-switch" role="group" aria-label="Clock format">
+          <button class="format-button is-active" type="button" data-format="12" aria-pressed="true">12 hour</button>
+          <button class="format-button" type="button" data-format="24" aria-pressed="false">24 hour</button>
+        </div>
+        <form id="alarmForm" novalidate>
+          <div id="twelveHourFields" class="time-fields">
+            <div class="field-group"><label for="alarmHour">Hour</label><select id="alarmHour" name="hour" required><option value="" selected disabled>HH</option></select></div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="field-group"><label for="alarmMinute">Minute</label><select id="alarmMinute" name="minute" required><option value="" selected disabled>MM</option></select></div>
+            <div class="field-group period-field"><label for="alarmPeriod">Period</label><select id="alarmPeriod" name="period" required><option value="AM">AM</option><option value="PM">PM</option></select></div>
+          </div>
+          <div id="twentyFourHourFields" class="time-fields hidden">
+            <div class="field-group time-input-field"><label for="alarmTime24">Alarm time</label><input id="alarmTime24" name="time24" type="time" aria-describedby="timeHelp"><span id="timeHelp" class="field-help">Use 24-hour time</span></div>
+          </div>
+          <p id="formError" class="form-message error" role="alert" hidden></p>
+          <div class="form-actions"><button class="button button-primary" type="submit"><span aria-hidden="true">+</span> Set alarm</button><button id="cancelButton" class="button button-secondary" type="button" disabled>Cancel alarm</button></div>
+        </form>
+        <div id="alarmStatus" class="alarm-status status-idle" role="status" aria-live="polite"><span class="status-icon" aria-hidden="true">&#9675;</span><div><strong>No alarm set</strong><span>Choose a time above to get started.</span></div></div>
+        <section class="sound-settings" aria-labelledby="sound-heading">
+          <div class="sound-settings-header"><div><h3 id="sound-heading">Alarm sound</h3><p>Use your local ringtone at the volume you choose.</p></div><span id="soundState" class="sound-state">Not enabled</span></div>
+          <div class="volume-control"><label for="alarmVolume">Alarm volume <output id="volumeValue" for="alarmVolume">100%</output></label><input id="alarmVolume" type="range" min="0" max="100" value="100" aria-describedby="volumeHelp"><span id="volumeHelp" class="field-help">Your device and browser volume still apply.</span></div>
+          <div class="sound-actions"><button id="enableSoundButton" class="button button-outline" type="button">Enable alarm sound</button><button id="testSoundButton" class="button button-outline" type="button">Test alarm sound</button></div>
+          <p id="soundWarning" class="sound-warning" role="status" hidden></p>
+        </section>
+        <div id="ringingControls" class="ringing-controls" hidden><button id="stopButton" class="button button-danger" type="button"><span aria-hidden="true">&#9632;</span> Stop alarm</button><button id="snoozeButton" class="button button-snooze" type="button"><span aria-hidden="true">&#9687;</span> Snooze 5 min</button></div>
+        <div id="ringingBadge" class="ringing-badge" role="alert" hidden><span aria-hidden="true">&#9200;</span> Alarm ringing</div>
+      </section>
+      <p id="audioNotice" class="audio-notice" role="status" hidden></p>
+
+      <section class="project-showcase" aria-label="About the Alarm Clock project">
+        <article class="project-panel about-panel"><p class="section-eyebrow">Project overview</p><h2>About This Project</h2><p>This Alarm Clock is a responsive single-page web application developed by Mubin Rathod using HTML5, CSS3, and Vanilla JavaScript. It allows users to set alarms, receive a ringtone notification when the alarm time is reached, and use features such as snooze, stop alarm, and responsive time display.</p></article>
+        <article class="project-panel"><p class="section-eyebrow">Built with</p><h2>Technologies Used</h2><ul class="tech-list" aria-label="Technologies used"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Web Audio API</li><li>Local Storage</li></ul></article>
+        <article class="project-panel"><p class="section-eyebrow">What it does</p><h2>Key Features</h2><ul class="feature-list"><li>Real-time digital clock</li><li>12/24-hour format</li><li>Set alarm</li><li>Loud alarm ringtone</li><li>Stop alarm</li><li>5-minute snooze</li><li>Alarm volume control</li><li>Test alarm sound</li><li>Local storage</li><li>Responsive design</li><li>Accessible interface</li></ul></article>
+        <section class="developer-card" aria-labelledby="developer-heading">
+          <div><p class="section-eyebrow">Designed &amp; developed by</p><h2 id="developer-heading">Mubin Rathod</h2><p>A focused, practical web project made with care for a dependable everyday experience.</p></div>
+          <div class="developer-links" aria-label="Mubin Rathod contact links">
+            <a class="developer-link link-github" href="https://github.com/rathodmubin10-svg" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">&#8599;</span></a>
+            <a class="developer-link link-linkedin" href="https://www.linkedin.com/in/mubin-rathod-86ab75368/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">&#8599;</span></a>
+            <a class="developer-link link-email" href="mailto:rathodmubin10@gmail.com">Contact Me <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </section>
+      </section>
+      <footer><strong>Alarm Clock · Mubin Rathod</strong><span>Simple, reliable, and easy to use.</span><small>&copy; 2026 Mubin Rathod</small></footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
